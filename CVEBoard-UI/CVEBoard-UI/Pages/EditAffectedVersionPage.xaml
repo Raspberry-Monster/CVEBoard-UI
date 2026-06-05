@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Page
+    x:Class="CVEBoard_UI.Pages.EditAffectedVersionPage"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    NavigationCacheMode="Disabled"
+    mc:Ignorable="d">
+
+    <Grid RowSpacing="12">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" RowSpacing="8">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <TextBlock
+                Grid.Row="0"
+                FontWeight="Bold"
+                Text="影响版本表达式" />
+            <TextBox
+                Grid.Row="1"
+                PlaceholderText="请输入影响版本表达式"
+                Text="{x:Bind ViewModel.VersionExpression, Mode=TwoWay}" />
+        </Grid>
+
+        <InfoBar
+            Title="保存失败"
+            Grid.Row="1"
+            IsOpen="{x:Bind ViewModel.ShowMessage, Mode=OneWay}"
+            Message="{x:Bind ViewModel.Message, Mode=OneWay}"
+            Severity="Error" />
+
+        <Grid
+            Grid.Row="2"
+            HorizontalAlignment="Right"
+            ColumnSpacing="8">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            <Button
+                Grid.Column="0"
+                Command="{x:Bind ViewModel.CancelCommand}"
+                Content="取消" />
+            <Button
+                Grid.Column="1"
+                Command="{x:Bind ViewModel.UpdateCommand}"
+                Content="保存" />
+        </Grid>
+    </Grid>
+</Page>
